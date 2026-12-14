@@ -53,6 +53,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hpage{background-color:#fff;background-image:linear-gradient(#dfe7f3 1px,transparent 1px),linear-gradient(90deg,#dfe7f3 1px,transparent 1px);background-size:18px 18px;border:1px solid #c9d3e3;border-left:4px solid #e0a0a0;border-radius:6px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.12)}.hhead{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #333;padding-bottom:4px;margin-bottom:6px;font-size:17px}.hpage h4{margin:14px 0 4px;color:#1d3d6b}.hsvg{width:100%;height:auto;display:block;background:rgba(255,255,255,.6)}.hsvg .ax{stroke:#333;stroke-width:1.5}.hsvg .pen{stroke:#333;stroke-width:1.8;fill:none}.hsvg .thin{stroke-width:1}.hsvg .box{stroke:#555;stroke-width:1.2;fill-opacity:1}.hsvg rect.box:not([fill]){fill:none}.hsvg .tt{font:700 14px system-ui;fill:#222}.hsvg .sm{font:12px system-ui;fill:#333}.hsvg .red{stroke:#c0392b;stroke-width:2.5}.hsvg .redt{fill:#c0392b;font-weight:700}.hsvg .dot{fill:#333}.hsvg .arr{stroke:#333;stroke-width:1.6;fill:none;marker-end:none}.hz{margin:6px 0;padding-left:20px;font-size:15px}.merk{border:3px solid #c0392b;border-radius:6px;padding:8px 12px;background:#fff;font-size:16px}
 .vpic{position:relative;width:100%;aspect-ratio:1344/756;border-radius:10px;overflow:hidden}.vpic img{width:100%;height:100%;display:block}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.hcol h3{margin:4px 0 8px}.hkarte{display:block;width:100%;text-align:left;min-height:86px;margin:0 0 10px;padding:12px 14px;border-radius:12px;border:2px dashed #b08a4a;background:#f3e6c8;font:15px/1.4 system-ui;color:#3a2a18;cursor:pointer}.hkarte.auf{border-style:solid;background:#fffaf0;cursor:default}.hin .hkarte.auf{border-color:#2a6fb0}.hme .hkarte.auf{border-color:#2c7a3f}.hkarte:disabled{opacity:.5;cursor:not-allowed}
+details.wahl{background:#fffaf0;border:2px solid #d9c49a;border-radius:12px;padding:8px 14px;margin:10px 0}details.wahl summary{font-weight:800;font-size:17px;cursor:pointer}.wcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.sim{margin:8px 0}.simbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.simst.on{background:#8b1e1e;color:#fff}.simcv{width:100%;height:280px;display:block;border-radius:10px;border:2px solid #d9c49a}.simctl{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0;font-weight:600}.simctl input{vertical-align:middle;width:160px}
 .dbl{display:flex;flex-direction:column-reverse;gap:4px;margin:10px 0}.dbr{display:flex;align-items:center;gap:10px}.dbr b{color:#fff;min-width:74px;text-align:center;border-radius:8px;padding:4px 6px;font-size:15px}.hk{width:100%;height:240px;display:block;border-radius:10px}.hkn{margin:8px 0 0;font-weight:600;color:#7a2a10}
 .info{background:#fffaf0;border:2px solid #d9c49a;border-radius:12px;padding:10px 14px;margin:12px 0}
 .info.safe{border-color:#e07b39;background:#fff1e6}.info.hint{border-color:var(--red);background:#fff4ef}.info.exp{border-color:#4a8fd8;background:#eef5ff}.info.heft{border-color:#7a5a2a}
@@ -109,10 +110,11 @@ textarea{width:100%}
 #printarea{display:none}
 @media print{body.printing>*{display:none!important}body.printing #printarea{display:block!important;color:#000}body{background:#fff}}
 @media (max-width:600px){.hud .ttl{font-size:14px}.hud .btn{padding:4px 6px;font-size:13px}.akte .aimg{position:static;max-width:50%;display:block}.akte .stamp{display:none}}
+p.small{font-size:14px;color:#5a5a5a}
 </style>
 </head>
 <body>
-<div class="hud"><span class="ttl">🔍 Wer hat Johannas Ohrringe?</span><span class="seals" id="seals"></span><span class="zg" id="zg"></span><span class="sp"></span><button class="btn" data-akten="1">📁 Akten</button><button class="btn" data-cmp="1">📋 Vergleich</button><button class="btn" data-terms="1">📒 Begriffe</button><button class="btn" data-vorher="1">🕙 Vorher</button><button class="btn" data-help="1" aria-label="Hilfe">❔</button><button class="btn" data-lk="1" aria-label="Lehrkraft">🔒</button></div>
+<div class="hud"><span class="ttl">🔍 Wer hat Johannas Ohrringe?</span><span class="seals" id="seals"></span><span class="zg" id="zg"></span><span class="sp"></span><button class="btn" data-akten="1">📁 Akten</button><button class="btn" data-labor="1">🧪 Labor</button><button class="btn" data-cmp="1">📋 Vergleich</button><button class="btn" data-terms="1">📒 Begriffe</button><button class="btn" data-vorher="1">🕙 Vorher</button><button class="btn" data-help="1" aria-label="Hilfe">❔</button><button class="btn" data-lk="1" aria-label="Lehrkraft">🔒</button></div>
 <div class="wrap"><div class="scene" id="scene"></div><div class="bar" id="bar"></div></div>
 <div class="ov" id="ov"><div id="ovin"></div></div>
 <div id="toast"></div><div id="printarea"></div>
@@ -442,6 +444,97 @@ function hilfeHTML(s){const H=HILFE[s.id];if(!H)return '';const p=P(s.id);p.hilf
   return '<button class="hkarte'+(open?' auf':'')+'" data-hilfe="'+id+'"'+(!open&&!prev?' disabled':'')+'>'+(open?'<b>Tipp '+(i+1)+'</b><br>'+esc(t):'<b>Tipp '+(i+1)+'</b><br>'+(prev?'👆 Zum Aufdecken tippen':'🔒 erst Tipp '+i+' aufdecken'))+'</button>'}).join('')+'</div>';
  return '<p>Kommt ihr nicht weiter? Deckt die Hilfekarten <b>der Reihe nach</b> auf. Versucht es nach jedem Tipp erst einmal selbst.</p><div class="hgrid">'+col('i','🧠 Inhaltliche Tipps',H.inhalt,'hin')+col('m','🛠️ Methodische Tipps',H.methode,'hme')+'</div>'}
 
+/* ---------- Wahl-Experimente je Station + Simulation Schallausbreitung ---------- */
+const WAHL={
+ s2:[
+  {id:'sim',t:'🖥️ Simulation: Schall im Teilchenmodell',sim:true,frage:'Bewegt sich das rote Teilchen mit dem Schall bis zum Ohr?',erk:'Nein. Jedes Luftteilchen schwingt nur ein kleines Stück hin und her und stößt seine Nachbarn an. Weitergegeben wird die <b>Schwingung</b> (Verdichtung und Verdünnung), nicht die Luft selbst.'},
+  {id:'ballon',t:'💧 Wasserballon drücken',mat:['1 Luftballon mit Wasser gefüllt (nicht zu prall), zugeknotet','1 Schüssel als Unterlage'],
+   so:['Legt den Wasserballon in die Schüssel.','Eine Person legt die flache Hand an die eine Seite des Ballons.','Die andere Person drückt auf der gegenüberliegenden Seite kurz und kräftig mit dem Finger.','Tauscht die Rollen. Was spürt die Hand?'],
+   frage:'Was spürt die Hand auf der anderen Seite – und was hat das mit Schall zu tun?',erk:'Der Stoß kommt sofort auf der anderen Seite an, obwohl das Wasser dort bleibt. Die Wasserteilchen geben den Druck an ihre Nachbarn weiter. Genauso wird Schall weitergegeben: von Teilchen zu Teilchen. In Wasser geht das sogar schneller als in Luft (ca. 1500 m/s).',safe:'Über der Schüssel arbeiten, nicht mit spitzen Gegenständen drücken, Ballon nicht platzen lassen.'},
+  {id:'tisch',t:'🪵 Ohr auf den Tisch',mat:['1 Tisch','1 Bleistift'],
+   so:['Eine Person legt ein Ohr flach auf die Tischplatte und hält das andere Ohr zu.','Die andere Person kratzt am anderen Ende ganz leise mit dem Bleistift auf dem Tisch.','Dann hebt die erste Person den Kopf und hört noch einmal zu.'],
+   frage:'Wann hört ihr das Kratzen lauter?',erk:'Mit dem Ohr auf dem Tisch ist es viel lauter. Schall breitet sich auch in festen Stoffen aus – im Holz sogar besser als in Luft, weil die Teilchen dort eng beieinander sitzen.',safe:'Nur leise kratzen, nicht klopfen.'},
+  {id:'dose',t:'🥫 Becher-Telefon',mat:['2 Joghurt- oder Pappbecher mit Loch im Boden','3–5 m Schnur, 2 Büroklammern'],
+   so:['Schnur durch die Becherböden fädeln, innen an einer Büroklammer festknoten.','Geht auseinander, bis die Schnur straff ist.','Eine Person spricht leise in den Becher, die andere hält ihren Becher ans Ohr.','Was passiert, wenn jemand die Schnur mit den Fingern festhält?'],
+   frage:'Warum funktioniert das Telefon nur mit gespannter Schnur?',erk:'Der Becherboden schwingt beim Sprechen und gibt die Schwingung an die Schnur weiter. Nur eine straffe Schnur kann die Schwingung weiterleiten. Hält man sie fest, wird die Schwingung gestoppt – Stille.',safe:'Nicht an der Schnur ziehen, wenn jemand den Becher am Ohr hat. Nicht hineinschreien.'}],
+ s3:[
+  {id:'arten',t:'🎙️ Schallarten-Jagd mit phyphox',mat:['iPad mit phyphox (Audio Oszilloskop)','Papier, Stimmgabel, Blockflöte oder eigene Stimme'],
+   so:['Nehmt nacheinander auf: Papier zerknüllen, Stimmgabel, einen gesungenen Ton, einmal kurz in die Hände klatschen.','Haltet jedes Bild mit ⏸ an und macht einen Screenshot.','Ordnet jedes Bild einer Schallart zu.'],
+   frage:'Welche Aufnahme war ein Ton, ein Klang, ein Geräusch, ein Knall?',erk:'Stimmgabel = Ton (glatte Welle), gesungener Ton = Klang (Muster wiederholt sich), Papier = Geräusch (kein Muster), Klatschen = Knall (kurz, groß, klingt schnell ab).',safe:'Nur einmal leise klatschen, nicht neben dem Ohr eines anderen.'}],
+ s4:[
+  {id:'sim',t:'🖥️ Simulation: Tonhöhe im Teilchenmodell',sim:true,frage:'Was ändert sich im Teilchenmodell, wenn ihr die Tonhöhe erhöht?',erk:'Die Teilchen schwingen schneller hin und her, und die Verdichtungen liegen enger beieinander. Mehr Schwingungen pro Sekunde = höhere Frequenz = höherer Ton.'},
+  {id:'lineal',t:'📏 Lineal-Tonleiter',mat:['1 Lineal (30 cm)','Tischkante','iPad mit phyphox (Audio Spektrum oder Tonhöhe)'],
+   so:['Drückt das Lineal fest auf die Tischkante, sodass 25 cm überstehen. Zupft das Ende an.','Wiederholt mit 20 cm, 15 cm und 10 cm.','Messt jedes Mal die Frequenz mit phyphox.'],
+   frage:'Wie hängt die Länge des überstehenden Lineals mit der Tonhöhe zusammen?',erk:'Je kürzer das schwingende Stück, desto schneller schwingt es: höhere Frequenz, höherer Ton.',safe:'Lineal gut festhalten, nicht in Richtung anderer schnipsen.'},
+  {id:'glas',t:'🥛 Glasharfe',mat:['4 gleiche Gläser','Wasser, 1 Löffel'],
+   so:['Füllt die Gläser unterschiedlich hoch mit Wasser.','Schlagt vorsichtig mit dem Löffel an.','Ordnet die Gläser vom tiefsten zum höchsten Ton.'],
+   frage:'Welches Glas klingt am höchsten?',erk:'Das Glas mit dem wenigsten Wasser klingt am höchsten: Es schwingt schneller (höhere Frequenz).',safe:'Nur leicht anschlagen. Gesprungene Gläser sofort melden.'}],
+ s5:[
+  {id:'sim',t:'🖥️ Simulation: Lautstärke im Teilchenmodell',sim:true,frage:'Was ändert sich im Teilchenmodell, wenn ihr lauter stellt?',erk:'Die Teilchen schwingen weiter hin und her: Die Verdichtungen werden dichter, die Verdünnungen dünner. Größere Amplitude = lauter. Die Frequenz bleibt gleich.'},
+  {id:'reis',t:'🥁 Tanzender Reis',mat:['1 Schüssel mit straff gespannter Frischhaltefolie (oder Trommel)','1 Teelöffel Reis'],
+   so:['Streut den Reis auf die Folie.','Haltet die Schüssel nah an den Mund und summt erst leise, dann lauter (oder klopft leise/stärker daneben auf den Tisch).','Beobachtet den Reis.'],
+   frage:'Wann springt der Reis höher?',erk:'Bei lautem Schall springt der Reis höher: Die Folie schwingt mit größerer Amplitude. So wird Schall sichtbar.',safe:'Nicht schreien. Reis nicht in den Mund nehmen.'}],
+ sL:[
+  {id:'pegel',t:'📊 Wie laut ist unsere Klasse?',mat:['iPad mit phyphox (Schallpegel)'],
+   so:['Messt 30 Sekunden den Schallpegel, während alle still arbeiten.','Messt 30 Sekunden während einer normalen Gruppenarbeit.','Vergleicht mit der Dezibel-Leiter.'],
+   frage:'Liegt eure Klasse unter oder über 85 dB?',erk:'Meist liegt eine Klasse zwischen 50 und 75 dB. Das schädigt das Gehör nicht, kann aber anstrengen und müde machen. Leise Arbeitsphasen sind gut für Ohren und Kopf.',safe:'Nicht absichtlich laut sein, um einen Rekord zu messen.'},
+  {id:'daemm',t:'📦 Schall dämmen',mat:['1 Handy oder kleiner Lautsprecher mit leiser Musik','1 Schachtel, Schaumstoff oder Tücher','iPad mit phyphox (Schallpegel)'],
+   so:['Messt den Schallpegel in 30 cm Abstand vom Handy.','Legt das Handy in die leere Schachtel, Deckel zu, messt wieder.','Polstert die Schachtel mit Schaumstoff/Tüchern aus, messt noch einmal.'],
+   frage:'Womit wird es am leisesten?',erk:'Mit der gepolsterten Schachtel. Weiche Stoffe schlucken die Schwingung (Dämmung) – genau so funktionieren Gehörschutz und Schallschutzwände.',safe:'Musik nur leise abspielen.'}]
+};
+function wahlCard(e,sid){const p=P(sid);p.wahl=p.wahl||{};const done=p.wahl[e.id],auf=p.wahl[e.id+'_e'],k=sid+':'+e.id;
+ let h='<details class="wahl" data-wk="'+k+'"><summary>'+(done?'✅ ':'')+e.t+'</summary>';
+ if(e.sim)h+=simHTML(sid);
+ else{h+='<div class="wcols"><div><b>Material</b><ul>'+e.mat.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div><b>So geht’s</b><ol>'+e.so.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+(e.safe?'<div class="info safe">⚠️ '+esc(e.safe)+'</div>':'')}
+ h+='<p><b>🤔 '+esc(e.frage)+'</b></p>'+(auf?'<div class="info">'+e.erk+'</div>':'<button class="btn small" data-werk="'+k+'">Erklärung zeigen (erst selbst überlegen!)</button>');
+ h+='<div class="row"><button class="btn small'+(done?' ghost':' gold')+'" data-wdone="'+k+'">'+(done?'✓ erledigt':(e.sim?'Haben wir angeschaut ✓':'Haben wir gemacht ✓'))+'</button></div></details>';return h}
+/* In der Station: nur die Simulation */
+function simTab(s){const W=(WAHL[s.id]||[]).filter(e=>e.sim);if(!W.length)return '';
+ return '<p>Schaut euch an, wie sich Schall ausbreitet: erst im <b>Teilchenmodell</b>, dann mit <b>Schallwellen-Linien</b>, am Ende die <b>Realität</b>.</p>'+W.map(e=>wahlCard(e,s.id)).join('')+laborHint()}
+function laborHint(){return '<p class="small">🧪 Echte Experimente zum Ausprobieren findet ihr oben im <b>Experimentier-Labor</b>.</p>'}
+/* Experimentier-Labor: alle Freihand-Experimente, nach Stationen geordnet, freiwillig */
+function laborHTML(){let h='<h2>🧪 Experimentier-Labor</h2><p>Hier könnt ihr <b>freiwillig</b> echte Experimente machen. Sie helfen euch, die Stationen zu verstehen. Jede Station ist auch ohne Labor lösbar. Experimente zu einer Station werden frei, sobald ihr die Station öffnen könnt.</p>';
+ ST.forEach(s=>{const W=(WAHL[s.id]||[]).filter(e=>!e.sim);if(!W.length)return;
+  h+='<h3>'+s.icon+' Zu Station '+s.num+': '+esc(s.name)+'</h3>';
+  if(!unlocked(s.id)&&!teacher){h+='<p class="small">🔒 Wird frei, wenn Station '+s.num+' offen ist.</p>';return}
+  h+=W.map(e=>wahlCard(e,s.id)).join('')});
+ return h}
+function openLabor(){cur=null;ov(laborHTML(),'laborov')}
+/* Simulation: Teilchenmodell -> Schallwellen-Linien -> Realität */
+let SIM=null;
+function simHTML(sid){const st={s2:1,s4:1,s5:1}[sid]?1:1;
+ return '<div class="sim"><div class="simbar"><button class="btn small simst on" data-simst="1">1 Teilchenmodell</button><button class="btn small simst" data-simst="2">2 + Schallwellen</button><button class="btn small simst" data-simst="3">3 Realität</button><button class="btn small ghost" data-simpause="1">⏸ Pause</button><button class="btn small ghost" data-simslow="1">🐢 Zeitlupe</button></div><canvas class="simcv" data-sim="1"></canvas><div class="simctl"><label>🎵 Tonhöhe <input type="range" min="1" max="5" step="0.5" value="2" data-simf="1"></label><label>📢 Lautstärke <input type="range" min="0.2" max="1.6" step="0.1" value="0.8" data-sima="1"></label></div><p class="muted simtxt">Schritt 1: Die Elster (links) bringt die Luft zum Schwingen. Jeder Punkt ist ein Luftteilchen. Beobachtet das <b style="color:#d03030">rote Teilchen</b>!</p></div>'}
+function simStart(){const cv=document.querySelector('canvas[data-sim]');if(!cv){SIM=null;return}
+ if(SIM&&SIM.cv===cv)return;SIM={cv,stage:1,f:2,A:.8,t:0,last:0,pause:false,slow:false};requestAnimationFrame(simLoop)}
+function simLoop(ts){if(!SIM||!document.body.contains(SIM.cv)){SIM=null;return}
+ const dt=SIM.last?Math.min(.05,(ts-SIM.last)/1000):0;SIM.last=ts;if(!SIM.pause)SIM.t+=dt*(SIM.slow?.25:1);simDraw();requestAnimationFrame(simLoop)}
+function simDraw(){const cv=SIM.cv,r=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||260;if(cv.width!==W*r){cv.width=W*r;cv.height=H*r}
+ const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);const st=SIM.stage,t=SIM.t,f=SIM.f*0.6,lam=W/(2.2+SIM.f*0.9),A=SIM.A*Math.min(14,lam*0.22),x0=W*0.13,x1=W*0.86;
+ if(st===3){if(IMG.tatort){const im=simImg();if(im.complete){const sx=0.04*im.naturalWidth,sw=0.78*im.naturalWidth,sy=0.05*im.naturalHeight,sh=sw*H/W;g.drawImage(im,sx,sy,sw,Math.min(sh,im.naturalHeight-sy),0,0,W,H)}}
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,H-46,W,46);g.fillStyle='#fff';g.font='600 15px system-ui';g.textAlign='center';g.fillText('In echt seht ihr den Schall nicht – aber er ist da! Hört hin: ▶ Tonspur der Elster',W/2,H-18);return}
+ g.fillStyle='#fdf8ec';g.fillRect(0,0,W,H);
+ // Quelle: Elster + schwingende Membran
+ const ph=2*Math.PI*f*t,mem=x0+A*Math.sin(ph);if(IMG.elster){const e=simEl();if(e.complete)g.drawImage(e,4,H/2-40,x0-14,80)}
+ g.strokeStyle='#8b1e1e';g.lineWidth=4;g.beginPath();g.moveTo(mem,H*0.15);g.lineTo(mem,H*0.85);g.stroke();
+ // Ohr rechts
+ g.font=(H*0.32)+'px serif';g.textAlign='center';g.fillText('👂',W*0.93,H/2+H*0.1);
+ // Teilchen
+ const cols=Math.floor((x1-x0)/11),rows=12,dy=H*0.7/rows;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const xb=x0+14+i*11+(j%2)*5.5,ph2=ph-2*Math.PI*(xb-x0)/lam,x=xb+A*Math.sin(ph2)*Math.max(0,1-(xb-x0)/(x1-x0)*0.35),y=H*0.15+j*dy+dy/2;
+  const red=(j===5&&i===Math.floor(cols*0.45));g.fillStyle=red?'#d03030':'#3a4a6b';g.beginPath();g.arc(x,y,red?5:2.6,0,7);g.fill();if(red){g.strokeStyle='#d03030';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(xb-A,y+10);g.lineTo(xb+A,y+10);g.stroke();g.setLineDash([])}}
+ // Schallwellen-Linien an den Verdichtungen
+ if(st>=2){g.strokeStyle='rgba(208,48,48,.75)';g.lineWidth=3;const off=((f*t*lam)%lam);for(let xc=x0+off-lam/4;xc<x1;xc+=lam){if(xc<x0+4)continue;const R=xc-x0+30;g.beginPath();g.arc(x0-30,H/2,R,-0.42,0.42);g.stroke()}
+  g.fillStyle='#8b1e1e';g.font='600 13px system-ui';g.textAlign='left';g.fillText('rote Linien = Verdichtungen (Schallwellen)',x0+8,16)}
+ g.fillStyle='#555';g.font='12px system-ui';g.textAlign='left';g.fillText('Schallquelle',4,H-6);g.textAlign='right';g.fillText('Schallempfänger',W-4,H-6)}
+let _simImg=null,_simEl=null;function simImg(){if(!_simImg){_simImg=new Image();_simImg.src=IMG.tatort}return _simImg}function simEl(){if(!_simEl){_simEl=new Image();_simEl.src=IMG.elster}return _simEl}
+const SIMTXT={1:'Schritt 1: Die Elster (links) bringt die Luft zum Schwingen. Jeder Punkt ist ein Luftteilchen. Beobachtet das <b style="color:#d03030">rote Teilchen</b>!',2:'Schritt 2: Die roten Linien zeigen die Verdichtungen. Sie wandern zum Ohr – das sind die Schallwellen. Die Teilchen selbst bleiben fast an ihrem Platz.',3:'Schritt 3: Die Realität. Luftteilchen und Schallwellen sind unsichtbar. Hört euch die Elster an und stellt euch das Teilchenmodell dazu vor.'};
+document.addEventListener('input',e=>{if(!SIM)return;if(e.target.dataset.simf)SIM.f=+e.target.value;if(e.target.dataset.sima)SIM.A=+e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-simst],[data-simpause],[data-simslow]');if(!b||!SIM)return;
+ if(b.dataset.simst){SIM.stage=+b.dataset.simst;document.querySelectorAll('.simst').forEach(x=>x.classList.toggle('on',x===b));const tx=document.querySelector('.simtxt');if(tx)tx.innerHTML=SIMTXT[SIM.stage];if(SIM.stage===3&&SND.t5)play('t5',null);else stopAudio()}
+ if(b.dataset.simpause){SIM.pause=!SIM.pause;b.textContent=SIM.pause?'▶ Weiter':'⏸ Pause'}
+ if(b.dataset.simslow){SIM.slow=!SIM.slow;b.textContent=SIM.slow?'🐇 Normal':'🐢 Zeitlupe'}});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('wahl')&&e.target.open)setTimeout(simStart,30)},true);
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STI={};ST.forEach((s,i)=>STI[s.id]=i);
@@ -588,7 +681,7 @@ function openCompare(){ov('<h2>📋 Tätervergleich</h2><p>Hier landen eure Erge
 let tab='lesen';
 function openSt(id){const s=ST[STI[id]];if(!unlocked(id)){toast('Station '+s.num+' öffnet sich, wenn ihr Station '+(s.num-1)+' gelöst habt.');return}cur=s;tab='lesen';renderSt()}
 function renderSt(){const s=cur,p=P(s.id);let h='<h2>'+s.icon+' Station '+s.num+': '+esc(s.name)+(p.solved?' <small>✓ gelöst</small>':'')+'</h2>';
- h+='<div class="tabs">'+[['lesen','📖 Lesen'],['auf','🧩 Aufgaben'],['hilfe','💡 Hilfe'],['heft','📒 Heft']].map(t=>'<button class="tab'+(tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+ h+='<div class="tabs">'+[['lesen','📖 Lesen'],['auf','🧩 Aufgaben']].concat((WAHL[s.id]||[]).some(x=>x.sim)?[['wahl','🖥️ Simulation']]:[]).concat([['hilfe','💡 Hilfe'],['heft','📒 Heft']]).map(t=>'<button class="tab'+(tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
  if(tab==='lesen'){h+='<div class="lesen">'+s.lesen+'</div>';
   if(s.pics)h+='<div class="pics">'+s.pics.map(k=>'<img src="'+IMG[k]+'" alt="">').join('')+'</div>';
   if(s.freqtab)h+='<details class="ftab"><summary>🎼 Frequenztabelle (in Hz) öffnen</summary><img src="'+IMG.freqtab+'" alt="Frequenztabelle"><p class="muted">Quelle: Frequenztabelle von Dominik Braun (dominik-braun.net)</p></details>';
@@ -601,6 +694,7 @@ function renderSt(){const s=cur,p=P(s.id);let h='<h2>'+s.icon+' Station '+s.num+
   h+='<div class="row"><button class="btn gold" data-tab="auf">Weiter zu den Aufgaben →</button></div>'}
  if(tab==='auf'){h+='<p class="muted">💡 Nicht weiter? Im Reiter <b>Hilfe</b> gibt es Hilfekarten.</p>';if(s.find)h+=findHTML();s.tasks.forEach((t,i)=>h+=taskHTML(s,t,'t'+i));if(p.solved)h+=ftHTML(s)}
  if(tab==='hilfe')h+=hilfeHTML(s);
+ if(tab==='wahl')h+=simTab(s);
  if(tab==='heft'){h+=HEFTREGELN+heftPage(s,p.solved)+'<div class="info heft">📒 <b>Zusatzauftrag fürs Heft / die Fallakte:</b><br>'+esc(s.heft)+'</div>';if(p.solved)h+=ftHTML(s)}
  ov(h)}
 function hintBox(k){const H=HINTS[k];return '<div class="info hint"><h3>🗣️ '+esc(H.title)+'</h3>'+(H.audio?'<p><b>'+esc(H.who)+'</b> hat euch eine Sprachnachricht geschickt. Hört genau hin!</p>'+playBtn(H.audio,'Sprachnachricht anhören'):'<p><b>'+esc(H.who)+':</b> '+esc(H.text)+'</p>')+'</div>'}
@@ -734,6 +828,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-sus
  if(d.lk)return openLK();
  if(d.terms)return openTerms();
  if(d.cmp)return openCompare();
+ if(d.werk||d.wdone){const k=d.werk||d.wdone,[sid,eid]=k.split(':'),p=P(sid);p.wahl=p.wahl||{};if(d.werk)p.wahl[eid+'_e']=1;else p.wahl[eid]=1;save();const y=$('ovin').parentNode.scrollTop,yo=$('ov').scrollTop;if(cur)renderSt();else ov(laborHTML(),'laborov');$('ov').scrollTop=yo;const dt=document.querySelector('details.wahl[data-wk="'+k+'"]');if(dt){dt.open=true;setTimeout(simStart,30)}return}
+ if(d.labor)return openLabor();
  if(d.hilfe){const p=P(cur.id);p.hilfe=p.hilfe||{};p.hilfe[d.hilfe]=1;save();const y=$('ov').scrollTop;renderSt();$('ov').scrollTop=y;return}
  if(d.johanna)return johanna();
  if(d.help)return intro();

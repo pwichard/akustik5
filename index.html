@@ -323,7 +323,7 @@ function syncSoon(){if(!API||!S||!S.who||!localStorage.getItem(PINK))return;clea
 function sendNow(){SYNCT=null;const w=S.who,pin=localStorage.getItem(PINK);if(!API||!w||!pin)return;try{
  if(!S.t0)S.t0=Date.now();
  const ids=ST.filter(x=>solved(x.id)).map(x=>'S'+x.num).concat(S.nest?['Fall']:[]);
- const d={spiel:spielOf(w.k),a:'save',nr:w.g+1,pin,code:S.accused||'',punkte:ids.length,geloest:ids.join(' '),anzahl:ids.length,min:Math.round((Date.now()-S.t0)/60000),stand:JSON.stringify(S)};
+ const d={spiel:spielOf(w.k),a:'save',nr:w.g+1,pin,code:S.accused?String(SUS.findIndex(x=>x.id===S.accused)+1):'',punkte:ids.length,geloest:ids.join(' '),anzahl:ids.length,min:Math.round((Date.now()-S.t0)/60000),stand:JSON.stringify(S)};
  const sig=JSON.stringify(d).replace(/"min":\d+/,'').replace(/\\"t0\\":\d+/,'');if(sig===LASTSIG)return;LASTSIG=sig;const body=JSON.stringify(d);
  if(!(navigator.sendBeacon&&navigator.sendBeacon(API,body)))fetch(API,{method:'POST',mode:'no-cors',body,keepalive:true}).catch(()=>{LASTSIG=''})}catch(e){LASTSIG=''}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SYNCT){clearTimeout(SYNCT);sendNow()}});

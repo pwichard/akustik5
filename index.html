@@ -607,16 +607,16 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(API
 function P(id){return S.st[id]||(S.st[id]={ok:{},ans:{},solved:false,ft:{}})}
 const solved=id=>!!(S.st[id]&&S.st[id].solved);
 const ftDone=id=>!!(S.st[id]&&S.st[id].ft&&S.st[id].ft.done);
-const unlocked=id=>teacher||STI[id]===0||solved(ST[STI[id]-1].id);
+/* FS-KNOEPFE */function UNL(){return (S&&S.unl)||''} const unlocked=id=>teacher||!!UNL()||STI[id]===0||solved(ST[STI[id]-1].id);
 const tdone=(sid,k)=>!!(S.st[sid]&&S.st[sid].ok[k]);
 function taskDone(sid,type){const s=ST[STI[sid]];const i=s.tasks.findIndex(t=>t.t===type);return i>=0&&tdone(sid,'t'+i)}
 const hintDone=h=>{const sid=HINTS[h].st,s=ST[STI[sid]];const i=s.tasks.findIndex(t=>t.t==='hint'&&t.h===h);return tdone(sid,'t'+i)};
 const ZPREV={B:'A',C:'B'};
-const zOpen=k=>teacher||(unlocked(HINTS[k].st)&&(!ZPREV[k]||hintDone(ZPREV[k])));
+const zOpen=k=>teacher||!!UNL()||(unlocked(HINTS[k].st)&&(!ZPREV[k]||hintDone(ZPREV[k])));
 function zLockMsg(k){const H=HINTS[k];if(!unlocked(H.st))return 'Diese Aussage bekommt ihr in Station '+ST[STI[H.st]].num+'.';return 'Erst Zeuge '+ZPREV[k]+' anhören und Hinweis '+ZPREV[k]+' prüfen. Die Reihenfolge ist A → B → C.'}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const allSolved=()=>ST.every(s=>solved(s.id));
-const finaleOpen=()=>solved('s6');
+const finaleOpen=()=>UNL()==='all'||solved('s6');
 let toastT;function toast(t,cls){const el=$('toast');el.innerHTML=t;el.className='on '+(cls||'');clearTimeout(toastT);toastT=setTimeout(()=>el.className='',3200)}
 
 /* ---------- Audio ---------- */
@@ -842,6 +842,7 @@ function openTerms(){const have=ST.filter(s=>solved(s.id)).flatMap(s=>s.terms);c
 /* Lehrkraft */
 function openLK(){if(!teacher)return ov('<h2>🔒 Lehrkraftbereich</h2><div class="row"><input type="password" id="pw" placeholder="Passwort"><button class="btn small" data-pw="1">Öffnen</button></div><p class="msg n" id="pwmsg"></p>');
  let h='<h2>🔓 Lehrkraftbereich</h2><p>Alle Stationen sind jetzt geöffnet, Tonspuren und Schallbilder in den Akten sichtbar.</p><div class="row"><button class="btn small" data-hsmark="1">Tipp-Flächen anzeigen</button><label><input type="checkbox" id="ftreq"'+(S.ftReq?' checked':'')+'> Erklärung (Freitext) ist Pflicht vor dem Detektivausweis</label></div>';
+ h+='<div style="background:#eef6ff;border:2px solid #2f4fa8;border-radius:14px;padding:8px 14px;margin:10px 0"><h3 style="margin-top:4px">🔓 Freischalten (diese Gruppe)</h3><div class="row"><button class="btn small" data-unl="all" style="background:#2e8b57">🔓 Alles freischalten</button><button class="btn small" data-unl="most" style="background:#2f6fb0">🔓 Alles freischalten außer Finale</button><button class="btn small ghost" data-unl="">🔒 Zurücknehmen</button></div><p class="muted"><b>Jetzt: '+(UNL()==='all'?'alles frei, auch das Finale':UNL()==='most'?'alles frei außer dem Finale':'normaler Ablauf')+'.</b> Gilt auch ohne Lehrkraft-Anmeldung: alle Stationen und Zeugen offen, ohne etwas als gelöst zu markieren. Einen Test gibt es im Krimi nicht; bei „außer Finale“ öffnet sich der Baum mit Anklage und Detektivausweis erst wie gewohnt nach Station 6.</p></div>';
  h+='<h3>Stationen</h3><table class="lk">'+ST.map(s=>'<tr><td>'+s.num+'. '+esc(s.name)+'</td><td>'+(solved(s.id)?'✓':'–')+'</td><td>'+(ftDone(s.id)?'✍️ ✓':'')+'</td><td><button class="btn small ghost" data-lsolve="'+s.id+'">als gelöst markieren</button></td></tr>').join('')+'</table>';
  h+='<h3>Lösung</h3>'+compareSol()+'<p><b>Tonspuren:</b> '+SUS.slice().sort((a,b)=>a.trk-b.trk).map(s=>s.trk+' = '+s.name.replace(/^(Die|Der|Das) /,'')).join(' · ')+'<br><b>Schallbilder:</b> '+SUS.slice().sort((a,b)=>a.osc<b.osc?-1:1).map(s=>s.osc+' = '+s.name.replace(/^(Die|Der|Das) /,'')).join(' · ')+'<br><b>Ukulele:</b> '+UKE.map(u=>u.n+' '+u.f+' Hz = '+u.ton).join(' · ')+'<br><b>Blockflöte:</b> ca. 8 Schwingungen in 10 ms ≈ 790 Hz = G (kein E) → Carlos’ Aussage passt nicht.</p>';
  h+='<div class="row"><button class="btn small" data-end="1">Detektivausweis ansehen</button><button class="btn small ghost" data-reset="1">⟲ Alles zurücksetzen</button><button class="btn small ghost" data-logout="1">Abmelden</button></div>';ov(h)}
@@ -883,6 +884,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-sus
  if(d.start){if(API&&!S.who)return gate();S.intro=true;save();return closeOv()}
  if(d.pw){if(LP.ok($('pw').value,PW)){teacher=true;renderScene();openLK()}else $('pwmsg').textContent='Falsches Passwort.';return}
  if(d.hsmark){document.body.classList.toggle('markhs');return}
+ if(d.unl!==undefined){S.unl=d.unl;save();renderScene();openLK();return}
  if(d.lsolve){const p=P(d.lsolve);p.solved=true;ST[STI[d.lsolve]].tasks.forEach((t,i)=>{p.ok['t'+i]=1;if(t.t==='hint')SUS.forEach(s=>S.hint[t.h][s.id]=s[t.h])});p.ft.done=1;p.ft.rate='von der Lehrkraft freigeschaltet';save();openLK();return}
  if(d.whoreset){if(SYNCT){clearTimeout(SYNCT);sendNow()}localStorage.removeItem(PINK);S=fresh();save();renderScene();return gate()}
  if(d.reset){if(prompt('Zum Zurücksetzen „JA“ eingeben')==='JA'){S=fresh();S.intro=true;save();openLK()}return}
